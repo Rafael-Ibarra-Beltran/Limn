@@ -1,0 +1,28 @@
+# ── Dependencias ──────────────────────────────────────────────
+node_modules/
+bun.lock
+
+# ── Builds y caché de herramientas ───────────────────────────
+dist/
+*.tsbuildinfo
+.vite/
+
+# ── Variables de entorno (API keys) ──────────────────────────
+.env
+*.env.local
+
+# ── Datos generados en runtime (biblioteca, audio, config de IA) ─
+data/cache/
+data/ai-config.json
+data/library/*
+!data/library/.gitkeep
+
+# ── Logs ─────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Sistema operativo / editores ─────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

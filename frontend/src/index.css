@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "@fontsource/newsreader/400.css";
+@import "@fontsource/newsreader/600.css";
+@import "@fontsource/newsreader/400-italic.css";
+
+:root {
+  /* Superficies */
+  --bg:            #0A0A0B;
+  --surface-1:     #141416;
+  --surface-2:     #1B1B1E;
+  --border:        #262629;
+  --border-strong: #34343A;
+
+  /* Texto */
+  --text:          #EDEDED;
+  --text-2:        #A1A1A6;
+  --text-muted:    #6E6E76;
+
+  /* Acento */
+  --accent:        #4C8DFF;
+  --accent-weak:   rgba(76, 141, 255, 0.16);
+
+  /* Peligro (acciones destructivas) */
+  --danger:        #E5484D;
+  --danger-weak:   rgba(229, 72, 77, 0.16);
+
+  /* Sistema de lectura */
+  --speaking-bg:   #F2C14E;
+  --speaking-fg:   #0A0A0B;
+
+  /* Estados de conocimiento */
+  --new-underline:      rgba(76, 141, 255, 0.55);
+  --learning-underline: #C99A3A;
+
+  /* Tipografía */
+  --font-ui:   'Geist Variable', 'Inter', system-ui, sans-serif;
+  --font-read: 'Newsreader', 'Lora', Georgia, serif;
+  --font-mono: 'Geist Mono Variable', 'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Controles deshabilitados: cursor explícito de "no permitido" */
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Word tokens ── */
+.word-token {
+  cursor: pointer;
+  border-radius: 5px;
+  padding: 0.05em 2px;
+  margin: 0 -1px;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+  outline-offset: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Hover: solo cambia color del texto (sin subrayar todas las palabras) */
+.word-token:hover {
+  color: var(--accent);
+}
+
+.word-token:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+/* Palabra clave (importante según la IA, aún 'nueva') — píldora azul tenue, claramente visible */
+.word-token.key {
+  background-color: var(--accent-weak);
+  color: var(--accent);
+  font-weight: 600;
+  border-radius: 5px;
+  box-shadow: inset 0 -2px 0 var(--new-underline);
+}
+
+.word-token.key:hover {
+  background-color: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+/* Palabra en aprendizaje — subrayado punteado ámbar */
+.word-token.learning {
+  text-decoration: underline;
+  text-decoration-color: var(--learning-underline);
+  text-decoration-style: dotted;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* Oración activa: la franja vive en el wrapper .sentence-band (continua, sin cortes) */
+.sentence-band {
+  background-color: rgba(242, 193, 78, 0.13);
+  border-radius: 6px;
+  padding: 0.08em 0;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Dentro de la banda, las palabras no llevan decoración propia */
+.sentence-band .word-token {
+  text-decoration: none;
+}
+
+/* Palabra que suena ahora — píldora ámbar, SIEMPRE manda */
+.word-token.speaking {
+  background-color: var(--speaking-bg);
+  color: var(--speaking-fg);
+  text-decoration: none;
+  box-shadow: 0 1px 6px rgba(242, 193, 78, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word-token {
+    transition: none;
+  }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(4px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .reading-pane article h1 { font-size: 1.5rem !important; }
+  /* El tamaño de letra del cuerpo lo controla el usuario (ajustes de tipografía). */
+  .reading-pane .reading-body { line-height: 1.8 !important; }
+  .side-panel { width: 100vw !important; }
+}
+
+@media (max-width: 640px) {
+  .pb-time { display: none !important; }
+  .playback-bar { padding: 0 0.75rem !important; gap: 0.5rem !important; }
+  .topbar { padding: 0 0.75rem !important; }
+}
+
+@media (max-width: 480px) {
+  .pb-mode { display: none !important; }
+}
+
+/* ── Scrollbar (dark) ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
